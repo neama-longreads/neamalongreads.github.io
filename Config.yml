@@ -1,0 +1,83 @@
+# ========== معلومات أساسية ==========
+title: "NEAMA LONGREADS"                 # اسم الموقع
+description: "Detailed longreads"        # وصف قصير
+author: "Neama Eldakrawy"                # اسم الكاتبة
+email: "neamaeldakrawy@gmail.com"        # البريد للتواصل
+url: "https://neama-longreads.github.io" # رابط الموقع
+baseurl: ""                              # جذر الموقع
+
+# ========== اللغة والتوقيت ==========
+lang: "ar"                               # اللغة الأساسية
+languages:                               # لغات إضافية
+  - ar
+  - en
+timezone: "Africa/Cairo"                 # المنطقة الزمنية
+
+# ========== الروابط ==========
+permalink: /:title/                      # روابط قصيرة بدون /blog/
+
+# ========== المجلدات ==========
+source: .                                # ملفات المصدر
+destination: ./_site                     # مجلد البناء النهائي
+includes_dir: _includes                  # مجلد includes
+layouts_dir: _layouts                    # مجلد layouts
+collections_dir: .                       # الكولكشنز
+
+# ========== المقالات ==========
+collections:
+  posts:
+    output: true                         # نشر المقالات
+    permalink: /:title/                   # روابط المقالات
+
+# ========== Markdown ==========
+markdown: kramdown                       # محول Markdown
+highlighter: rouge                       # لتلوين الأكواد
+kramdown:
+  input: GFM                             # GitHub Flavored Markdown
+  hard_wrap: false                       # لا يحول كل سطر إلى <br>
+
+# ========== تقسيم المقالات (Pagination) ==========
+paginate: 9                              # 9 مقالات في الصفحة
+paginate_path: "/page:num/"              # روابط الصفحات
+
+# ========== الثيم والإضافات ==========
+remote_theme: StartBootstrap/startbootstrap-clean-blog-jekyll
+                          # ثيم افتراضي (يمكن تغييره لاحقاً)
+plugins:
+  - jekyll-feed                          # RSS feed
+  - jekyll-seo-tag                       # تحسين SEO
+  - jekyll-paginate                      # تقسيم الصفحات
+  - jekyll-sitemap                       # Sitemap
+  - jekyll-archives                      # أرشيف حسب السنة والشهر والتصنيف
+  - jekyll-include-cache                 # تحسين سرعة includes
+  - jekyll-readtime                      # يظهر وقت قراءة المقال
+  - jekyll-toc                            # جدول محتويات للمقالات الطويلة
+  - jekyll-typogrify                     # تحسين Typography للنصوص
+  - jekyll-paginate-v2                    # Pagination متقدم
+
+# ========== استثناء / تضمين ==========
+exclude:                                 # استبعاد ملفات من البناء
+  - README.md
+  - node_modules
+  - package.json
+  - package-lock.json
+include:                                 # تضمين ملفات خاصة
+  - .htaccess
+
+# ========== الإعدادات الافتراضية ==========
+defaults:
+  - scope:
+      path: ""                           # ينطبق على كل الموقع
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Neama Eldakrawy"
+      lang: "ar"
+
+# ========== بيانات إضافية ==========
+social:                                  # روابط التواصل
+  twitter: ""
+  github: "neama-longreads"
+  linkedin: ""
+
+google_analytics: ""                     # كود Google Analytics (اختياري)
